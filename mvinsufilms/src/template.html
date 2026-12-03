@@ -56,7 +56,36 @@ img{display:block;max-width:100%;height:auto}
 .band ul a{text-decoration:none;opacity:.86;transition:opacity .15s}
 @media(hover:hover){.band ul a:hover{opacity:1;text-decoration:underline}}
 .band .btn{padding:9px 16px;font-size:15px}
-@media(max-width:900px){.band ul{display:none}.band .btn{margin-left:auto}}
+.menu-btn{display:none;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:8px 12px;font:600 15px/1 Barlow,sans-serif;cursor:pointer}
+.menu-btn i{position:relative;width:16px;height:2px;background:currentColor;transition:background-color .2s}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor;transition:transform .25s var(--ease)}
+.menu-btn i::before{top:-5px}.menu-btn i::after{top:5px}
+.menu-btn[aria-expanded=true] i{background:transparent}
+.menu-btn[aria-expanded=true] i::before{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded=true] i::after{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:900px){
+  .menu-btn{display:inline-flex;margin-left:auto}
+  .band .btn{margin-left:0}
+  .band ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--blue-deep);padding:6px var(--pad) 14px;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+  .band ul.open{display:flex;animation:drop .25s var(--ease)}
+  .band ul a{display:block;padding:14px 0;font-size:18px;opacity:1;border-bottom:1px solid rgba(255,255,255,.14)}
+  .band ul li:last-child a{border-bottom:0}
+}
+@media(max-width:400px){.band .wrap{gap:10px}.brand{font-size:20px}.menu-btn span{display:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+dialog.demo{margin:auto;border:0;border-radius:8px;padding:0;max-width:min(460px,calc(100vw - 32px));width:100%;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog.demo::backdrop{background:rgba(18,42,104,.55);backdrop-filter:blur(3px)}
+dialog.demo[open]{animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.demo header{background:var(--blue);color:#fff;padding:14px 20px}
+.demo header h2{font-size:24px}
+.demo .body{padding:18px 20px 20px;display:grid;gap:12px}
+.demo p{font-size:15px;color:var(--mut)}
+.demo textarea{width:100%;min-height:128px;resize:vertical;font:500 15px/1.45 Barlow,sans-serif;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.demo .acts{display:flex;gap:10px;flex-wrap:wrap}
+.demo .acts .btn{flex:1 1 auto;padding:13px 18px;font-size:16px}
+.btn-ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+@media(hover:hover){.btn-ghost:hover{background:var(--ground)}}
 
 /* ---------- vistoria (primeira dobra) ---------- */
 .vistoria{padding:28px 0 72px}
@@ -68,12 +97,10 @@ img{display:block;max-width:100%;height:auto}
 @media(max-width:1000px){.bench{grid-template-columns:1fr}}
 
 .photo{position:relative;background:#d3d5d6;border-radius:6px;overflow:hidden;aspect-ratio:16/9}
-.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .photo figcaption{position:absolute;left:44px;bottom:14px;font:600 13px/1 Barlow,sans-serif;color:rgba(20,23,26,.78)}
-.film{transition:opacity .7s var(--ease)}
-.edge{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:0}
-.edge.pulse{animation:edge 1.1s var(--ease)}
-@keyframes edge{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.tint{mix-blend-mode:multiply;transition:fill .8s var(--ease)}
+.gloss{mix-blend-mode:screen;pointer-events:none}
 .photo .marks{fill:none;stroke:rgba(20,23,26,.35);stroke-width:2}
 @media(max-width:640px){.photo{margin:0 calc(-1 * var(--pad));border-radius:0}}
 
@@ -221,7 +248,6 @@ footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <linearGradient id="smoke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#202a32"/><stop offset=".55" stop-color="#0c1014"/><stop offset="1" stop-color="#151b21"/></linearGradient>
   <symbol id="plate" viewBox="0 0 400 130">
    <rect x="2" y="2" width="396" height="126" rx="9" fill="#fff" stroke="#14171A" stroke-width="3"/>
    <path d="M4.5 11a7 7 0 0 1 7-7h377a7 7 0 0 1 7 7v24h-391z" fill="#1B3A8C"/>
@@ -236,8 +262,9 @@ footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
 
 <nav class="band" aria-label="Principal"><div class="wrap">
  <a class="brand" href="#vistoria" aria-label="MVINSUFILMS, início"><i>MV</i>INSUFILMS</a>
- <ul><li><a href="#vistoria">Simulador</a></li><li><a href="#conta">A lei</a></li><li><a href="#como">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
- <a class="btn btn-light" data-wa href="#">WhatsApp</a>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
+ <ul id="menu"><li><a href="#vistoria">Simulador</a></li><li><a href="#conta">A lei</a></li><li><a href="#como">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+ <a class="btn btn-light" data-wa href="__WA_SIMPLE__" target="_blank" rel="noopener">WhatsApp</a>
 </div></nav>
 
 <main>
@@ -251,12 +278,20 @@ footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
  <div class="bench">
   <div>
    <figure class="photo" id="photo">
-    <img src="__IMG__" alt="SUV azul em estúdio, vista dianteira de três quartos, com a película escolhida aplicada nos vidros laterais" width="1600" height="900" fetchpriority="high" decoding="async">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
-     <polygon class="film" data-z="f" fill="url(#smoke)" opacity="0" points="1150,163 1209,142 1242,193 1272,266 1236,273 1152,208"/>
-     <polygon class="film" data-z="r" fill="url(#smoke)" opacity="0" points="1219,144 1281,166 1335,230 1345,245 1303,261 1277,205"/>
-     <polygon class="edge" data-e="f" points="1150,163 1209,142 1242,193 1272,266 1236,273 1152,208"/>
-     <polygon class="edge" data-e="r" points="1219,144 1281,166 1335,230 1345,245 1303,261 1277,205"/>
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="SUV azul em estúdio, vista dianteira de três quartos, com as películas escolhidas aplicadas nos vidros">
+     <defs>
+      <mask id="m-w" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="__MASK_w__" __BOX_w__/></mask>
+      <mask id="m-f" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="__MASK_f__" __BOX_f__/></mask>
+      <mask id="m-r" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><image href="__MASK_r__" __BOX_r__/></mask>
+      <linearGradient id="squeegee" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     </defs>
+     <image href="__IMG__" x="0" y="0" width="1600" height="900"/>
+     <rect class="tint" data-z="w" mask="url(#m-w)" __BOX_w__ fill="#fff"/>
+     <rect class="tint" data-z="f" mask="url(#m-f)" __BOX_f__ fill="#fff"/>
+     <rect class="tint" data-z="r" mask="url(#m-r)" __BOX_r__ fill="#fff"/>
+     <g class="gloss" mask="url(#m-w)"><rect data-g="w" __BOX_w__ fill="url(#squeegee)" opacity="0"/></g>
+     <g class="gloss" mask="url(#m-f)"><rect data-g="f" __BOX_f__ fill="url(#squeegee)" opacity="0"/></g>
+     <g class="gloss" mask="url(#m-r)"><rect data-g="r" __BOX_r__ fill="url(#squeegee)" opacity="0"/></g>
      <use href="#plate" width="400" height="130" transform="matrix(.505 .0125 0 .405 411.5 525.5)"/>
      <path class="marks" d="M24 60V24h36M1540 24h36v36M1576 840v36h-36M60 876H24v-36"/>
     </svg>
@@ -264,8 +299,9 @@ footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
    </figure>
 
    <div class="picker">
-    <fieldset class="row"><legend>Dianteiros<small>mín. 70% no total</small></legend><div class="sw" data-zone="f"></div></fieldset>
-    <fieldset class="row"><legend>Traseiros<small>mín. 28% no total</small></legend><div class="sw" data-zone="r"></div></fieldset>
+    <fieldset class="row"><legend>Para-brisa<small>mín. 70% no total</small></legend><div class="sw" data-zone="w">__SW_w__</div></fieldset>
+    <fieldset class="row"><legend>Dianteiros<small>mín. 70% no total</small></legend><div class="sw" data-zone="f">__SW_f__</div></fieldset>
+    <fieldset class="row"><legend>Traseiros<small>mín. 28% no total</small></legend><div class="sw" data-zone="r">__SW_r__</div></fieldset>
     <p class="tip">Teste a cerâmica 70% na frente. Parece clara, mas somada ao vidro de fábrica ela reprova.</p>
    </div>
   </div>
@@ -278,13 +314,13 @@ footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
     <small id="glass-note">Estimativa. Na loja, medimos o seu vidro antes de aplicar.</small>
    </div>
    <ul class="zones" aria-live="polite">
-    <li data-k="w"><span class="zn">Para-brisa</span><span class="zc"></span><span class="zp num"></span><span class="stamp"></span></li>
-    <li data-k="f"><span class="zn">Laterais dianteiras</span><span class="zc"></span><span class="zp num"></span><span class="stamp"></span></li>
-    <li data-k="r"><span class="zn">Traseiras e vigia</span><span class="zc"></span><span class="zp num"></span><span class="stamp"></span></li>
+    <li data-k="w"><span class="zn">Para-brisa</span><span class="zc">__ZC_w__</span><span class="zp num">__T_w__</span>__ST_w__</li>
+    <li data-k="f"><span class="zn">Laterais dianteiras</span><span class="zc">__ZC_f__</span><span class="zp num">__T_f__</span>__ST_f__</li>
+    <li data-k="r"><span class="zn">Traseiras e vigia</span><span class="zc">__ZC_r__</span><span class="zp num">__T_r__</span>__ST_r__</li>
    </ul>
    <div class="sum">
-    <p id="sum-t"></p>
-    <a class="btn" data-wa data-combo href="#" id="cta-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.2Z"/></svg>Pedir orçamento dessa combinação</a>
+    <p id="sum-t">Passa na blitz: essa combinação fica dentro do padrão.</p>
+    <a class="btn" data-wa data-combo href="__WA_COMBO__" target="_blank" rel="noopener" id="cta-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.2Z"/></svg>Pedir orçamento dessa combinação</a>
     <small>Abre o WhatsApp com as películas escolhidas.</small>
    </div>
   </aside>
@@ -297,7 +333,7 @@ footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
  <h2 id="conta-t">A conta que o medidor da blitz faz</h2>
  <p class="lead">O fiscal não mede a película. Ele mede quanta luz atravessa o vidro inteiro. Por isso a mesma película passa num carro e reprova em outro.</p>
  <div class="eq">
-  <span class="t num" data-eq="g"></span><span class="op" aria-hidden="true">×</span><span class="t num" data-eq="p"></span><span class="op" aria-hidden="true">=</span><span class="t res num" data-eq="r"></span>
+  <span class="t num" data-eq="g">__EQ_G__</span><span class="op" aria-hidden="true">×</span><span class="t num" data-eq="p">__EQ_P__</span><span class="op" aria-hidden="true">=</span><span class="t res num" data-eq="r">__EQ_R__</span>
   <small>vidro de fábrica</small><span></span><small>película</small><span></span><small>o que o medidor lê</small>
  </div>
  <p class="eq-note">Laterais dianteiras, com a combinação escolhida no simulador.</p>
@@ -361,92 +397,129 @@ footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
 <div class="wrap">
  <h2 id="close-t">Seu carro com placa e película em dia</h2>
  <p>Mande uma foto do carro e receba a indicação de película para cada vidro.</p>
- <a class="bigplate" data-wa data-combo href="#" aria-label="Pedir orçamento no WhatsApp"><svg viewBox="0 0 400 130" aria-hidden="true"><use href="#plate"/></svg></a>
- <a class="btn" data-wa data-combo href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Chamar no WhatsApp</a>
+ <a class="bigplate" data-wa data-combo href="__WA_COMBO__" target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp"><svg viewBox="0 0 400 130" aria-hidden="true"><use href="#plate"/></svg></a>
+ <a class="btn" data-wa data-combo href="__WA_COMBO__" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Chamar no WhatsApp</a>
 </div>
 </section>
 </main>
 
 <footer><div class="wrap"><b>MVINSUFILMS</b><span>Página de demonstração: número de WhatsApp, placa e dados da loja são exemplos.</span></div></footer>
 
-<div class="dock" id="dock"><a class="btn" data-wa data-combo href="#">Pedir orçamento dessa combinação</a></div>
+<dialog class="demo" id="demo" aria-labelledby="demo-t">
+ <header><h2 id="demo-t">Mensagem pronta</h2></header>
+ <div class="body">
+  <p>Esta é uma página de demonstração e ainda não tem o número de WhatsApp da loja. É esta mensagem que o cliente mandaria:</p>
+  <textarea id="demo-msg" readonly aria-label="Mensagem que seria enviada"></textarea>
+  <div class="acts"><button class="btn" type="button" id="demo-copy" autofocus>Copiar mensagem</button><button class="btn btn-ghost" type="button" id="demo-close">Fechar</button></div>
+ </div>
+</dialog>
 
+<div class="dock" id="dock"><a class="btn" data-wa data-combo href="__WA_COMBO__" target="_blank" rel="noopener">Pedir orçamento dessa combinação</a></div>
+
+<script type="application/json" id="cfg">__FILMS__</script>
 <script>
 (()=>{
-// PENDENTE: trocar pelo WhatsApp real da loja
-const WA='5500000000000';
-const films=[
- {n:'Sem película',s:'sem película',t:100},
- {n:'Incolor',s:'nano cerâmica incolor 90%',t:90},
- {n:'Cerâmica',s:'nano cerâmica 70%',t:70},
- {n:'Fumê',s:'fumê 50%',t:50},
- {n:'Fumê',s:'fumê 35%',t:35},
- {n:'Fumê',s:'fumê 20%',t:20},
- {n:'Limo',s:'fumê 5% (limo)',t:5}];
-const MIN={w:70,f:70,r:28};
-const S={f:1,r:4,glass:85};
+const C=JSON.parse(document.getElementById('cfg').textContent);
+const films=C.films,MIN=C.min,WA=C.wa,DEMO=/^550+$/.test(WA);
+const S={...C.start};
+const Z=['w','f','r'],NAME={w:'para-brisa',f:'dianteiros',r:'traseiros'};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// amostras do mostruário
-$$('.sw').forEach(box=>{
- const z=box.dataset.zone;
- films.forEach((f,i)=>{
-  const l=document.createElement('label');
-  l.innerHTML=`<input type="radio" name="film-${z}" value="${i}"${i===S[z]?' checked':''} aria-label="${f.s}"><span class="chip" aria-hidden="true"><span class="swatch" style="--o:${((1-f.t/100)*.96).toFixed(2)}">MV</span><b>${f.t===100?'—':f.t+'%'}</b><em>${f.n}</em></span>`;
-  l.querySelector('input').addEventListener('change',()=>{S[z]=i;render();pulse(z)});
-  box.appendChild(l);
- });
-});
-const glass=$('#glass');
-glass.addEventListener('input',()=>{S.glass=+glass.value;render()});
+// película = multiplicar a luz do vidro pela transmitância (a foto já mostra o vidro de fábrica)
+function tint(t){
+ const c=t/100,k=1-c;
+ return `rgb(${Math.round(255*c*(1-.10*k))},${Math.round(255*c*(1-.04*k))},${Math.round(255*c)})`;
+}
+// passada de rodo: um brilho atravessa o vidro quando a película entra
+function squeegee(z){
+ if(reduce)return;
+ const r=$(`[data-g="${z}"]`),w=+r.getAttribute('width');
+ r.animate([{opacity:0,transform:`translateX(${-w}px)`},{opacity:1,offset:.25},{opacity:0,transform:`translateX(${w}px)`}],{duration:850,easing:'cubic-bezier(.16,1,.3,1)'});
+}
 
-function pulse(z){if(reduce)return;const e=$(`.edge[data-e="${z}"]`);e.classList.remove('pulse');void e.getBoundingClientRect();e.classList.add('pulse')}
 function setDigits(el,txt){
  if(el.textContent===txt)return;
  const sp=document.createElement('span');sp.textContent=txt;
- if(!reduce&&el.textContent)sp.className='in';
+ if(!reduce)sp.className='in';
  el.replaceChildren(sp);
 }
+let msg='';
 const prev={};
 function render(){
- const g=S.glass/100;
- const T={w:S.glass,f:Math.round(g*films[S.f].t),r:Math.round(g*films[S.r].t)};
+ const g=S.glass/100,T={};
+ for(const z of Z)T[z]=Math.round(g*films[S[z]].t);
  $('#glass-out').textContent=S.glass+'%';
- for(const k of ['w','f','r']){
-  const li=$(`.zones li[data-k="${k}"]`),ok=T[k]>=MIN[k];
-  setDigits($('.zp',li),T[k]+'%');
-  $('.zc',li).textContent=k==='w'?`vidro original, mín. ${MIN.w}%`:`${S.glass}% × ${films[S[k]].t}%, mín. ${MIN[k]}%`;
+ for(const z of Z){
+  const li=$(`.zones li[data-k="${z}"]`),ok=T[z]>=MIN[z];
+  setDigits($('.zp',li),T[z]+'%');
+  $('.zc',li).textContent=`${S.glass}% × ${films[S[z]].t}%, mín. ${MIN[z]}%`;
   const st=$('.stamp',li);
-  st.textContent=ok?'Aprovado':'Reprovado';
-  if(prev[k]!==ok){
+  if(prev[z]!==undefined&&prev[z]!==ok){
+   st.textContent=ok?'Aprovado':'Reprovado';
    st.className='stamp '+(ok?'ok':'no');
    if(!reduce){void st.offsetWidth;st.classList.add('hit')}
-   if(prev[k]!==undefined){li.classList.add('changed');requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.remove('changed')))}
+   li.classList.add('changed');requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.remove('changed')));
   }
-  prev[k]=ok;
+  prev[z]=ok;
+  $(`.tint[data-z="${z}"]`).style.fill=tint(films[S[z]].t);
  }
- // película sobre os vidros laterais (a foto já mostra o vidro de fábrica)
- $$('.film').forEach(p=>p.setAttribute('opacity',((1-films[S[p.dataset.z]].t/100)*.93).toFixed(2)));
- const badF=T.f<MIN.f,badR=T.r<MIN.r,sum=$('#sum-t');
- sum.className=badF||badR?'bad':'';
- sum.textContent=!badF&&!badR?'Passa na blitz: essa combinação fica dentro do padrão.'
-  :badF&&badR?'Não passa: frente e traseira abaixo do mínimo.'
-  :badF?'Não passa: a frente ficou abaixo de 70%. Tente a incolor.'
-  :'Não passa: a traseira ficou abaixo de 28%. Clareie um tom.';
+ const bad=Z.filter(z=>T[z]<MIN[z]),sum=$('#sum-t');
+ sum.className=bad.length?'bad':'';
+ sum.textContent=!bad.length?'Passa na blitz: essa combinação fica dentro do padrão.'
+  :bad.length>1?`Não passa: ${bad.map(z=>NAME[z]).join(', ').replace(/, ([^,]*)$/,' e $1')} abaixo do mínimo.`
+  :bad[0]==='r'?'Não passa: a traseira ficou abaixo de 28%. Clareie um tom.'
+  :`Não passa: ${bad[0]==='w'?'o para-brisa':'a frente'} ficou abaixo de 70%. Tente a incolor.`;
  setDigits($('[data-eq=g]'),S.glass+'%');setDigits($('[data-eq=p]'),films[S.f].t+'%');setDigits($('[data-eq=r]'),T.f+'%');
- const msg=`Olá! Quero um orçamento de insulfilm.\nSimulei no site: dianteiros com ${films[S.f].s} (${T.f}% no total) e traseiros com ${films[S.r].s} (${T.r}% no total).\nMeu carro é: `;
- $$('[data-wa]').forEach(a=>{
-  a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.hasAttribute('data-combo')?msg:'Olá! Quero um orçamento de insulfilm.')}`;
-  a.target='_blank';a.rel='noopener';
+ const parts=[];
+ if(films[S.w].t<100)parts.push(`para-brisa com ${films[S.w].s} (${T.w}% no total)`);
+ parts.push(`dianteiros com ${films[S.f].s} (${T.f}% no total)`);
+ parts.push(`traseiros com ${films[S.r].s} (${T.r}% no total)`);
+ msg=`Olá! Quero um orçamento de insulfilm.\nSimulei no site: ${parts.slice(0,-1).join(', ')} e ${parts[parts.length-1]}.\nMeu carro é: `;
+ $$('[data-combo]').forEach(a=>a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`);
+}
+
+$$('.sw input').forEach(inp=>inp.addEventListener('change',()=>{
+ const z=inp.closest('.sw').dataset.zone;S[z]=+inp.value;render();squeegee(z);
+}));
+const glass=$('#glass');
+glass.addEventListener('input',()=>{S.glass=+glass.value;render()});
+
+// abertura: os vidros começam sem película e ela é aplicada em seguida
+const want={...S};
+for(const z of Z)S[z]=0;
+$$('.tint').forEach(t=>t.style.transition='none');
+render();
+void document.body.offsetHeight;
+$$('.tint').forEach(t=>t.style.transition='');
+const go=()=>{Object.assign(S,want);render();let d=0;for(const z of Z)if(want[z]){setTimeout(()=>squeegee(z),d);d+=160}};
+reduce?go():setTimeout(go,500);
+
+// WhatsApp de demonstração: mostra a mensagem em vez de abrir um número que não existe
+const dlg=$('#demo');
+if(DEMO&&dlg.showModal){
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-wa]');if(!a)return;
+  e.preventDefault();
+  $('#demo-msg').value=a.hasAttribute('data-combo')?msg:'Olá! Quero um orçamento de insulfilm.';
+  $('#demo-copy').textContent='Copiar mensagem';
+  dlg.showModal();
+ });
+ $('#demo-close').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+ $('#demo-copy').addEventListener('click',async()=>{
+  const t=$('#demo-msg');
+  try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}
+  $('#demo-copy').textContent='Mensagem copiada';
  });
 }
 
-// abertura: o laudo começa com o vidro puro e a película é aplicada em seguida
-const want={f:S.f,r:S.r};
-S.f=0;S.r=0;render();
-const go=()=>{S.f=want.f;S.r=want.r;render();pulse('f');setTimeout(()=>pulse('r'),180)};
-reduce?go():setTimeout(go,650);
+// menu no celular
+const mb=$('.menu-btn'),menu=$('#menu');
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);menu.classList.toggle('open',o)};
+mb.addEventListener('click',()=>setMenu(mb.getAttribute('aria-expanded')!=='true'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 // barra fixa no celular: aparece depois do botão do laudo e some no fecho
 const dock=$('#dock');
