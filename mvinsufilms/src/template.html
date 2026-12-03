@@ -2,261 +2,459 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MVINSUFILMS | Insulfilm automotivo dentro da lei</title>
-<meta name="description" content="Insulfilm automotivo aplicado dentro das regras do CONTRAN. Simule a película no carro e veja na hora se ela passa na blitz.">
-<meta name="theme-color" content="#0A0A0A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230A0A0A'/%3E%3Cpath d='M10 46V18h8l6 14 6-14h8v28h-7V31l-5 12h-4l-5-12v15z' fill='%23F6F4EF'/%3E%3Cpath d='M40 18h7l4 17 4-17h7l-8 28h-6z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<meta name="description" content="Escolha a película, veja no carro e saiba na hora se passa na blitz. Insulfilm automotivo medido para ficar dentro das regras do CONTRAN.">
+<meta name="theme-color" content="#1B3A8C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='12' width='60' height='40' rx='5' fill='%23fff' stroke='%2314171A' stroke-width='3'/%3E%3Cpath d='M3.5 13.5h57v10h-57z' fill='%231B3A8C'/%3E%3Ctext x='32' y='47' font-family='Arial Narrow,Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%2314171A'%3EMV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --black:#0A0A0A;--white:#F6F4EF;--orange:#FF5A1F;
-  --orange-ink:#E3470E; /* laranja para texto sobre fundo claro (contraste >= 3:1 em título) */
-  --mut:#5c5a56;--line:rgba(10,10,10,.14);--line-dark:rgba(246,244,239,.2);
-  --ok:#2fbf6a;--no:#ff6b4a;
-  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ground:#EEF1F3;      /* branco refletivo de placa, frio */
+  --paper:#FFFFFF;
+  --ink:#14171A;         /* caractere estampado */
+  --mut:#4E565E;
+  --blue:#1B3A8C;        /* faixa Mercosul */
+  --blue-deep:#122A68;
+  --smoke:#12171C;       /* película */
+  --ok:#1C7F45;--ok-bg:#E3F3E9;
+  --no:#C62F25;--no-bg:#FBE6E3;
+  --line:rgba(20,23,26,.14);
+  --line-strong:rgba(20,23,26,.85);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --pad:max(20px,env(safe-area-inset-left));
   color-scheme:light;
 }
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
-body{background:var(--white);color:var(--black);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:var(--orange);color:var(--black)}
-h1,h2,h3{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em;text-wrap:balance}
-h2{font-size:clamp(40px,6vw,72px);font-weight:900}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%;scrollbar-color:var(--blue) var(--ground)}
+body{background:var(--ground);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:#fff}
+h1,h2,h3{font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,92px)}
 p{text-wrap:pretty}
 a{color:inherit;text-underline-offset:.2em}
-img{display:block;max-width:100%}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .num{font-variant-numeric:tabular-nums}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
-.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--orange);color:var(--black);padding:10px 16px;font-weight:800;text-decoration:none;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:#fff;color:var(--blue);padding:10px 16px;font-weight:700;border-radius:4px}
 .skip:focus{top:12px}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:var(--black);color:var(--white);padding-top:env(safe-area-inset-top)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
-.logo{font:900 28px 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.04em;text-decoration:none}.logo b{color:var(--orange)}
-nav ul{display:flex;gap:26px;list-style:none;padding:0;font-weight:600;font-size:15px}
-nav a{text-decoration:none}
-nav ul a{transition:color .15s}
-@media(hover:hover){nav ul a:hover{color:var(--orange)}}
-@media(max-width:760px){nav ul{display:none}}
-
-/* botões */
-.btn{display:inline-block;background:var(--orange);color:var(--black);font-weight:800;padding:14px 26px;text-decoration:none;border-radius:4px;border:0;cursor:pointer;font-size:16px;line-height:1.2;transition:background-color .16s,color .16s,transform .12s var(--ease-out)}
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;font:700 17px/1.2 Barlow,sans-serif;padding:16px 24px;border-radius:6px;text-decoration:none;border:0;cursor:pointer;transition:background-color .16s,transform .12s var(--ease)}
+.btn svg{width:20px;height:20px;flex:none}
 .btn:active{transform:scale(.97)}
-.btn-sm{padding:9px 18px;font-size:14px}
-@media(hover:hover){
-  .btn:hover{background:var(--black);color:var(--white)}
-  .on-dark .btn:hover{background:var(--white);color:var(--black)}
+.btn-light{background:#fff;color:var(--blue)}
+@media(hover:hover){.btn:hover{background:var(--blue-deep)}.btn-light:hover{background:var(--ground)}}
+
+/* ---------- faixa (nav) ---------- */
+.band{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
+.band .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 24px/1 var(--cond);letter-spacing:.06em}
+.brand i{display:grid;place-items:center;width:44px;height:28px;padding-top:4px;background:#fff;color:var(--ink);border-radius:3px;font:800 17px/1 var(--cond);font-style:normal;letter-spacing:.02em;box-shadow:inset 0 6px 0 var(--blue-deep)}
+.band ul{display:flex;gap:24px;list-style:none;padding:0;margin-left:auto;font-weight:600;font-size:15px}
+.band ul a{text-decoration:none;opacity:.86;transition:opacity .15s}
+@media(hover:hover){.band ul a:hover{opacity:1;text-decoration:underline}}
+.band .btn{padding:9px 16px;font-size:15px}
+@media(max-width:900px){.band ul{display:none}.band .btn{margin-left:auto}}
+
+/* ---------- vistoria (primeira dobra) ---------- */
+.vistoria{padding:28px 0 72px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 48px;flex-wrap:wrap;margin-bottom:28px}
+.head h1{font-size:clamp(52px,6.6vw,96px)}
+.head p{max-width:420px;font-size:18px;color:var(--mut);padding-bottom:6px}
+.head p b{color:var(--ink);font-weight:600}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+@media(max-width:1000px){.bench{grid-template-columns:1fr}}
+
+.photo{position:relative;background:#d3d5d6;border-radius:6px;overflow:hidden;aspect-ratio:16/9}
+.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo figcaption{position:absolute;left:44px;bottom:14px;font:600 13px/1 Barlow,sans-serif;color:rgba(20,23,26,.78)}
+.film{transition:opacity .7s var(--ease)}
+.edge{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round;opacity:0}
+.edge.pulse{animation:edge 1.1s var(--ease)}
+@keyframes edge{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.photo .marks{fill:none;stroke:rgba(20,23,26,.35);stroke-width:2}
+@media(max-width:640px){.photo{margin:0 calc(-1 * var(--pad));border-radius:0}}
+
+.picker{margin-top:18px;display:grid;gap:14px}
+fieldset.row{border:0;padding:0;min-width:0;display:grid;grid-template-columns:120px 1fr;align-items:center;gap:14px}
+.row legend{float:left;font:700 20px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;padding:0}
+.row legend small{display:block;font:500 13px/1.3 Barlow,sans-serif;text-transform:none;color:var(--mut);letter-spacing:0;margin-top:4px}
+.sw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.sw label{position:relative;cursor:pointer;display:block}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip{display:block;border-radius:5px;background:var(--paper);border:1.5px solid var(--line);padding:5px 5px 7px;transition:transform .2s var(--ease),border-color .15s,box-shadow .2s}
+/* a amostra: texto impresso por baixo, película por cima, como no mostruário da loja */
+.swatch{position:relative;display:block;height:42px;border-radius:3px;overflow:hidden;background:#fff;font:800 22px/42px var(--cond);text-align:center;color:var(--ink);letter-spacing:.04em}
+.swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#1d252c,#0c1014);opacity:var(--o)}
+.chip b{display:block;font:700 19px/1 var(--cond);margin-top:7px;text-align:center}
+.chip em{display:block;font:500 12px/1.2 Barlow,sans-serif;font-style:normal;color:var(--mut);text-align:center;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw input:checked+.chip{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue),0 6px 14px -6px rgba(27,58,140,.45);transform:translateY(-3px)}
+.sw input:focus-visible+.chip{outline:3px solid var(--blue);outline-offset:3px}
+.sw label:active .chip{transform:translateY(-1px) scale(.97)}
+@media(hover:hover){.sw label:hover .chip{border-color:rgba(27,58,140,.5)}}
+.tip{font-size:14px;color:var(--mut)}
+@media(max-width:640px){
+  fieldset.row{grid-template-columns:1fr;gap:8px}
+  .row legend small{display:inline;margin-left:8px}
+  .sw{gap:5px}
+  .chip{padding:4px 3px 6px}
+  .swatch{height:36px;font-size:16px;line-height:36px}
+  .chip b{font-size:16px}
+  .chip em{display:none}
 }
 
-/* hero */
-.hero{position:relative;overflow:hidden;background:var(--white);padding:64px 0 0}
-.hero h1{font-size:clamp(56px,11vw,150px);font-weight:900;position:relative;z-index:3}
-.hero h1 span{color:var(--orange-ink)}
-.hero p{max-width:480px;margin:20px 0 28px;position:relative;z-index:3;font-weight:600}
-.stage{position:relative;height:clamp(260px,46vw,600px);margin-top:-6vw}
-.stage .car{height:auto;max-width:none;position:absolute;left:50%;bottom:34px;width:min(1050px,118vw);transform:translateX(-50%);z-index:2;mix-blend-mode:multiply;filter:brightness(1.09) contrast(1.04);-webkit-mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,#000 62%,transparent 100%);animation:bob .5s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateX(-50%) translateY(-3px)}}
-.streak{position:absolute;height:3px;left:0;width:var(--w);background:linear-gradient(90deg,transparent,var(--orange));top:var(--y);animation:run var(--t) linear infinite;animation-delay:var(--d);z-index:1;opacity:.85;will-change:transform}
-@keyframes run{from{transform:translateX(-30vw)}to{transform:translateX(115vw)}}
-.road{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--black);z-index:3;overflow:hidden}
-.road i{position:absolute;top:15px;left:-120px;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--orange) 0 60px,transparent 60px 120px);animation:dash .45s linear infinite}
-@keyframes dash{to{transform:translateX(120px)}}
-/* pausa o movimento do hero quando ele sai da tela (economiza bateria) */
-.hero.paused .car,.hero.paused .streak,.hero.paused .road i{animation-play-state:paused}
+/* laudo */
+.laudo{background:var(--paper);border-radius:6px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(20,23,26,.35);overflow:hidden;position:sticky;top:76px}
+@media(max-width:1000px){.laudo{position:static}}
+.laudo header{background:var(--blue);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.laudo header h2{font-size:22px;letter-spacing:.03em}
+.laudo header span{font-size:13px;opacity:.8}
+.field{padding:14px 18px;border-bottom:1px solid var(--line)}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+.field output{font:700 22px/1 var(--cond)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 2px;height:24px}
+.field small{display:block;font-size:13px;color:var(--mut);line-height:1.4}
+.zones{list-style:none;padding:0}
+.zones li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n p" "c s";gap:4px 12px;padding:11px 18px;border-bottom:1px solid var(--line);align-items:end;transition:background-color 1.4s ease}
+.zones li.changed{background:#FFF4C7;transition:none}
+.zn{grid-area:n;font-weight:700}
+.zc{grid-area:c;font-size:13px;color:var(--mut);align-self:center}
+.zp{grid-area:p;font:800 46px/42px var(--cond);text-align:right;overflow:hidden;height:42px}
+.zp span{display:inline-block}
+.zp span.in{animation:digit .45s var(--ease) both}
+@keyframes digit{from{opacity:0;transform:translateY(45%);filter:blur(3px)}}
+.stamp{grid-area:s;justify-self:end;font:800 14px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;border:2px solid currentColor;border-radius:3px;padding:4px 7px 3px;transform:rotate(-4deg)}
+.stamp.ok{color:var(--ok);background:var(--ok-bg)}
+.stamp.no{color:var(--no);background:var(--no-bg)}
+.stamp.hit{animation:stamp .32s var(--ease) both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-9deg) scale(1.6)}60%{opacity:1}100%{transform:rotate(-4deg) scale(1)}}
+.sum{padding:16px 18px 18px;display:grid;gap:12px}
+.sum p{font-weight:600;line-height:1.35}
+.sum p.bad{color:var(--no)}
+.sum .btn{width:100%}
+.sum small{font-size:13px;color:var(--mut);text-align:center}
 
-/* seções */
-section{padding:96px 0}
-.dark{background:var(--black);color:var(--white)}
-@media(max-width:600px){section{padding:72px 0}}
+/* ---------- a conta (faixa azul) ---------- */
+.conta{background:var(--blue);color:#fff;padding:104px 0 96px}
+.conta h2{max-width:900px}
+.conta .lead{max-width:600px;margin-top:20px;font-size:19px;color:rgba(255,255,255,.86)}
+.eq{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:12px clamp(8px,2vw,28px);margin-top:56px}
+.eq .t{font:800 clamp(54px,13vw,200px)/.8 var(--cond);font-variant-numeric:tabular-nums;overflow:hidden;padding:.06em .06em 0;margin:0 -.06em}
+.eq .t span{display:inline-block}
+.eq .t span.in{animation:digit .45s var(--ease) both}
+.eq .op{font:600 clamp(34px,7vw,110px)/.8 var(--cond);opacity:.55;padding-bottom:.08em}
+.eq .res{overflow:visible;margin:0;background:#fff;color:var(--ink);padding:.2em .14em .02em .1em;border-radius:6px;box-shadow:inset 0 .14em 0 var(--blue-deep)}
+.eq small{font:500 15px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.78)}
+.eq-note{margin-top:22px;font-size:15px;color:rgba(255,255,255,.75)}
+@media(max-width:640px){.eq small{font-size:12px}}
+.mins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:72px}
+.plate{background:#fff;color:var(--ink);border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px rgba(20,23,26,.9) inset}
+.plate div{background:var(--blue-deep);color:#fff;font:700 15px/1 Barlow,sans-serif;padding:8px 12px;margin:2px 2px 0;border-radius:4px 4px 0 0}
+.plate b{display:block;font:800 clamp(52px,6vw,80px)/1 var(--cond);padding:6px 12px 2px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.plate span{display:block;font-size:13px;color:var(--mut);padding:0 12px 12px}
+@media(max-width:860px){.mins{grid-template-columns:1fr 1fr}}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:64px;border-top:1px solid rgba(255,255,255,.35)}
+.rules div{padding-top:20px}
+.rules h3{font-size:30px;margin-bottom:8px}
+.rules p{color:rgba(255,255,255,.84);font-size:16px}
+@media(max-width:860px){.rules{grid-template-columns:1fr;gap:0}.rules div{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.2)}}
 
-/* lei */
-.law{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:40px}
-@media(max-width:860px){.law{grid-template-columns:1fr;gap:36px}}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:16px 8px;border-bottom:1px solid var(--line-dark)}
-th{font-weight:600;color:rgba(246,244,239,.72);font-size:14px}
-th:last-child{text-align:right}
-td:last-child{font:900 34px 'Big Shoulders Display',Impact,sans-serif;color:var(--orange);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.warn{border:1.5px solid var(--orange);background:rgba(255,90,31,.1);border-radius:4px;padding:14px 18px;margin-top:22px}
-.small{font-size:14px;color:rgba(246,244,239,.72);margin-top:18px}
+/* ---------- benefícios ---------- */
+.ben{padding:112px 0}
+.ben .wrap{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.ben h2{position:sticky;top:100px;align-self:start}
+.ben ul{list-style:none;padding:0;border-top:2px solid var(--line-strong)}
+.ben li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ben h3{font-size:clamp(30px,3.2vw,44px)}
+.ben p{color:var(--mut);max-width:44ch}
+@media(max-width:860px){.ben .wrap{grid-template-columns:1fr}.ben h2{position:static}.ben li{grid-template-columns:1fr;gap:6px}}
 
-/* benefícios */
-.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:48px;border-top:2px solid var(--black)}
-@media(max-width:860px){.ben{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.ben{grid-template-columns:1fr}}
-.ben div{padding:28px 0;border-bottom:1px solid var(--line)}
-.ben h3{font-size:32px;font-weight:900;margin-bottom:8px}
-.ben h3::before{content:"";display:inline-block;width:12px;height:12px;background:var(--orange);margin-right:10px;vertical-align:.12em}
-.ben p{color:var(--mut);max-width:38ch}
+/* ---------- processo (película) ---------- */
+.proc{background:var(--smoke);color:#fff;padding:104px 0}
+.proc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;counter-reset:s}
+.proc li{border-left:1px solid rgba(255,255,255,.18);padding:0 24px 0 22px;counter-increment:s}
+.proc li::before{content:counter(s);display:block;font:800 96px/.8 var(--cond);color:rgba(255,255,255,.16);margin-bottom:22px}
+.proc h3{font-size:30px;margin-bottom:10px}
+.proc p{color:rgba(255,255,255,.74);font-size:16px}
+@media(max-width:900px){.proc ol{grid-template-columns:1fr 1fr;row-gap:44px}}
+@media(max-width:520px){.proc ol{grid-template-columns:1fr}.proc li::before{font-size:64px;margin-bottom:12px}}
 
-/* simulador */
-.sim-intro{margin-top:14px;max-width:600px;color:rgba(246,244,239,.8)}
-.sim{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"view ctrl" "read ctrl";gap:20px 28px;align-items:start}
-.view{grid-area:view;position:relative;aspect-ratio:2576/1449;background:#cfcfcf;border-radius:6px;overflow:hidden}
-.view img,.view svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.view polygon{fill:#050505;transition:opacity .45s var(--ease-out)}
-.view .f{opacity:var(--af,0)}.view .r{opacity:var(--ar,0)}
-.read{grid-area:read;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--white)}
-.read div{padding:14px 12px 4px 0}
-.read dt{font-size:14px;font-weight:600;color:rgba(246,244,239,.72)}
-.read dd{margin:0}
-.read .pct{display:block;font:900 clamp(40px,5vw,60px)/1 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums}
-.read .st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;margin-top:6px}
-.read .st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.read .ok{color:var(--ok)}.read .no{color:var(--no)}
-.read .min{display:block;font-size:13px;color:rgba(246,244,239,.6)}
-.ctrl{grid-area:ctrl;display:grid;gap:26px}
-fieldset{border:0;padding:0;min-width:0}
-legend{font-weight:800;margin-bottom:10px;padding:0}
-legend small{font-weight:400;color:rgba(246,244,239,.62);margin-left:6px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.chips label{position:relative;cursor:pointer}
-.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chips span{display:block;border:1.5px solid rgba(246,244,239,.3);border-radius:4px;padding:9px 10px;line-height:1.25;transition:border-color .15s,background-color .15s,transform .12s var(--ease-out)}
-.chips b{display:block;font:900 24px/1 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums}
-.chips em{font-style:normal;font-size:13px;color:rgba(246,244,239,.7)}
-.chips input:checked+span{border-color:var(--orange);background:rgba(255,90,31,.16)}
-.chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
-.chips label:active span{transform:scale(.97)}
-@media(hover:hover){.chips label:hover span{border-color:rgba(246,244,239,.6)}}
-.glass output{font-weight:800;font-variant-numeric:tabular-nums;color:var(--white)}
-input[type=range]{width:100%;accent-color:var(--orange);margin-top:6px}
-.note{font-size:14px;color:rgba(246,244,239,.72)}
-@media(max-width:900px){
-  .sim{grid-template-columns:1fr;grid-template-areas:"view" "read" "ctrl"}
-}
-@media(max-width:420px){.read .pct{font-size:38px}}
+/* ---------- dúvidas ---------- */
+.faq{padding:112px 0}
+.faq .wrap{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:2px solid var(--line-strong)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:700 clamp(22px,2.2vw,28px)/1.15 var(--cond);text-transform:uppercase}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:translateY(-3px) rotate(45deg);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+.faq details p{padding:0 0 24px;color:var(--mut);max-width:62ch}
+@media(hover:hover){.faq summary:hover{color:var(--blue)}}
 
-/* rodapé */
-footer{background:var(--black);color:var(--white);padding:80px 0 calc(40px + env(safe-area-inset-bottom))}
-footer h2{max-width:800px}footer .btn{margin-top:28px}
-footer p{color:rgba(246,244,239,.8)}
-footer small{display:block;margin-top:60px;color:rgba(246,244,239,.55)}
+/* ---------- fecho: a placa ---------- */
+.close{background:var(--paper);padding:112px 0 96px;text-align:center;border-top:1px solid var(--line)}
+.close h2{max-width:860px;margin:0 auto}
+.close p{max-width:520px;margin:18px auto 0;color:var(--mut);font-size:18px}
+.bigplate{display:block;width:min(760px,100%);margin:56px auto 0;perspective:1200px}
+.bigplate svg{display:block;width:100%;height:auto;transition:transform .5s var(--ease),filter .5s var(--ease);filter:drop-shadow(0 18px 24px rgba(20,23,26,.18))}
+@media(hover:hover){.bigplate:hover svg{transform:rotateX(8deg) rotateY(-10deg);filter:drop-shadow(14px 26px 26px rgba(20,23,26,.22))}}
+.bigplate:active svg{transform:scale(.985)}
+.close .btn{margin-top:40px}
+
+footer{background:var(--blue-deep);color:rgba(255,255,255,.78);font-size:14px;padding:28px 0 calc(28px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap}
+footer b{color:#fff;font:800 18px/1 var(--cond);letter-spacing:.06em}
+
+/* barra fixa no celular */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(238,241,243,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
+.dock.on{transform:none}
+.dock .btn{width:100%}
+@media(min-width:1001px){.dock{display:none}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style></head><body>
-<a class="skip" href="#simulador">Pular para o simulador</a>
-<nav class="on-dark" aria-label="Principal"><div class="wrap"><a class="logo" href="#topo" aria-label="MVINSUFILMS, início">MV<b>INSUFILMS</b></a>
-<ul><li><a href="#lei">Lei</a></li><li><a href="#beneficios">Benefícios</a></li><li><a href="#simulador">Veja no carro</a></li></ul>
-<a class="btn btn-sm" href="#contato">Orçamento</a></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="smoke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#202a32"/><stop offset=".55" stop-color="#0c1014"/><stop offset="1" stop-color="#151b21"/></linearGradient>
+  <symbol id="plate" viewBox="0 0 400 130">
+   <rect x="2" y="2" width="396" height="126" rx="9" fill="#fff" stroke="#14171A" stroke-width="3"/>
+   <path d="M4.5 11a7 7 0 0 1 7-7h377a7 7 0 0 1 7 7v24h-391z" fill="#1B3A8C"/>
+   <text x="200" y="27" fill="#fff" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="17" letter-spacing="3" text-anchor="middle">MVINSUFILMS</text>
+   <rect x="14" y="10" width="26" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/>
+   <text x="27" y="24" fill="#fff" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="12" text-anchor="middle">MV</text>
+   <text x="200" y="117" fill="#14171A" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="600" font-size="94" text-anchor="middle" textLength="350" lengthAdjust="spacingAndGlyphs">MVF1L70</text>
+  </symbol>
+ </defs>
+</svg>
+<a class="skip" href="#vistoria">Pular para o simulador</a>
+
+<nav class="band" aria-label="Principal"><div class="wrap">
+ <a class="brand" href="#vistoria" aria-label="MVINSUFILMS, início"><i>MV</i>INSUFILMS</a>
+ <ul><li><a href="#vistoria">Simulador</a></li><li><a href="#conta">A lei</a></li><li><a href="#como">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+ <a class="btn btn-light" data-wa href="#">WhatsApp</a>
+</div></nav>
 
 <main>
-<header class="hero" id="topo"><div class="wrap">
-<h1>Mais frescor.<br><span>Mais estilo.</span></h1>
-<p>Insulfilm profissional, aplicado dentro das regras do CONTRAN. Você roda tranquilo, sem multa e sem calor.</p>
-<a class="btn" href="#simulador">Veja no carro</a></div>
-<div class="stage" role="img" aria-label="SUV azul em movimento numa estrada">
-<span class="streak" style="--y:30%;--w:34vw;--t:1.6s;--d:0s"></span><span class="streak" style="--y:44%;--w:22vw;--t:1.2s;--d:.4s"></span><span class="streak" style="--y:58%;--w:40vw;--t:1.9s;--d:.9s"></span><span class="streak" style="--y:70%;--w:26vw;--t:1.3s;--d:.2s"></span><span class="streak" style="--y:82%;--w:36vw;--t:1.7s;--d:1.1s"></span>
-<img class="car" src="__IMG__" alt="" width="1600" height="900" decoding="async" fetchpriority="high">
-<div class="road" aria-hidden="true"><i></i></div></div></header>
+<section class="vistoria" id="vistoria" aria-labelledby="h1">
+<div class="wrap">
+ <div class="head">
+  <h1 id="h1">Mais frescor.<br>Mais estilo.</h1>
+  <p>Escolha a película e veja no carro. <b>O laudo faz a mesma conta do medidor da blitz</b>: vidro de fábrica vezes película.</p>
+ </div>
 
-<section class="dark" id="lei" aria-labelledby="lei-t"><div class="wrap">
-<h2 id="lei-t">Dentro da lei.<br>Sem susto na blitz.</h2>
-<div class="law"><div>
-<table><caption class="sr" style="position:absolute;left:-9999px">Transparência mínima por vidro</caption>
-<thead><tr><th scope="col">Vidro</th><th scope="col">Transparência mínima</th></tr></thead><tbody>
-<tr><td>Para-brisa</td><td>70%</td></tr>
-<tr><td>Laterais dianteiras</td><td>70%</td></tr>
-<tr><td>Laterais traseiras</td><td>28%</td></tr>
-<tr><td>Vidro traseiro</td><td>28%</td></tr></tbody></table>
-<p class="small">Referência: Resoluções CONTRAN 960/2022 e 989/2022, que atualizaram a Resolução 254/2007. A conta vale para o conjunto vidro + película.</p></div>
-<div><p>Na MVINSUFILMS, cada película é escolhida e medida para o seu carro ficar dentro do padrão. O vidro de fábrica já tem uma transparência própria, então a película certa depende de cada modelo.</p>
-<div class="warn"><b>Película refletiva (espelhada) é proibida</b> em qualquer vidro, independentemente do percentual. Os dois retrovisores externos também são obrigatórios.</div>
-<p class="small">Confirme sempre os limites vigentes no site do CONTRAN/Senatran antes de instalar. Se o seu carro só tem retrovisor do lado esquerdo, o vidro traseiro exige 70%.</p></div></div></div></section>
+ <div class="bench">
+  <div>
+   <figure class="photo" id="photo">
+    <img src="__IMG__" alt="SUV azul em estúdio, vista dianteira de três quartos, com a película escolhida aplicada nos vidros laterais" width="1600" height="900" fetchpriority="high" decoding="async">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+     <polygon class="film" data-z="f" fill="url(#smoke)" opacity="0" points="1150,163 1209,142 1242,193 1272,266 1236,273 1152,208"/>
+     <polygon class="film" data-z="r" fill="url(#smoke)" opacity="0" points="1219,144 1281,166 1335,230 1345,245 1303,261 1277,205"/>
+     <polygon class="edge" data-e="f" points="1150,163 1209,142 1242,193 1272,266 1236,273 1152,208"/>
+     <polygon class="edge" data-e="r" points="1219,144 1281,166 1335,230 1345,245 1303,261 1277,205"/>
+     <use href="#plate" width="400" height="130" transform="matrix(.505 .0125 0 .405 411.5 525.5)"/>
+     <path class="marks" d="M24 60V24h36M1540 24h36v36M1576 840v36h-36M60 876H24v-36"/>
+    </svg>
+    <figcaption>Foto do veículo. Placa fictícia.</figcaption>
+   </figure>
 
-<section id="beneficios" aria-labelledby="ben-t"><div class="wrap">
-<h2 id="ben-t">Por que colocar<br>insulfilm no carro</h2>
-<div class="ben">
-<div><h3>Menos calor</h3><p>Barra boa parte do calor do sol. A cabine esquenta menos parado e o ar-condicionado trabalha menos.</p></div>
-<div><h3>Proteção UV</h3><p>Reduz os raios UV que desbotam painel, bancos e couro. Sua pele também agradece nos trajetos longos.</p></div>
-<div><h3>Segurança</h3><p>Se o vidro quebrar, a película segura os estilhaços juntos e dificulta a invasão.</p></div>
-<div><h3>Privacidade</h3><p>Dificulta que olhem para dentro do carro, protegendo bolsas, notebook e celular à vista.</p></div>
-<div><h3>Menos ofuscamento</h3><p>Reduz o brilho do sol e dos faróis, cansando menos a vista ao dirigir.</p></div>
-<div><h3>Visual esportivo</h3><p>Dá acabamento premium e valoriza o carro, com a legalidade garantida.</p></div></div></div></section>
+   <div class="picker">
+    <fieldset class="row"><legend>Dianteiros<small>mín. 70% no total</small></legend><div class="sw" data-zone="f"></div></fieldset>
+    <fieldset class="row"><legend>Traseiros<small>mín. 28% no total</small></legend><div class="sw" data-zone="r"></div></fieldset>
+    <p class="tip">Teste a cerâmica 70% na frente. Parece clara, mas somada ao vidro de fábrica ela reprova.</p>
+   </div>
+  </div>
 
-<section class="dark" id="simulador" aria-labelledby="sim-t"><div class="wrap">
-<h2 id="sim-t">Veja como fica<br>no carro</h2>
-<p class="sim-intro">Escolha a película da frente e a de trás. O simulador soma a película ao vidro de fábrica, como a fiscalização mede, e mostra na hora se passa na blitz.</p>
-<div class="sim">
-<div class="view" id="view"><img id="sim-img" alt="SUV azul, vista dianteira de três quartos, com a película escolhida aplicada nos vidros" width="1600" height="900" decoding="async"><svg viewBox="0 0 2576 1449" preserveAspectRatio="none" aria-hidden="true">
-<polygon class="f" points="1852,262 1946,228 2000,310 2048,428 1990,440 1855,335"/>
-<polygon class="r" points="1962,232 2062,268 2150,370 2165,394 2098,420 2056,330"/></svg></div>
-
-<dl class="read" id="read" aria-live="polite">
-<div><dt>Para-brisa</dt><dd><span class="pct num" data-k="w"></span><span class="st" data-s="w"></span><span class="min">mín. 70%</span></dd></div>
-<div><dt>Dianteiros</dt><dd><span class="pct num" data-k="f"></span><span class="st" data-s="f"></span><span class="min">mín. 70%</span></dd></div>
-<div><dt>Traseiros</dt><dd><span class="pct num" data-k="r"></span><span class="st" data-s="r"></span><span class="min">mín. 28%</span></dd></div>
-</dl>
-
-<div class="ctrl">
-<fieldset><legend>Laterais dianteiras</legend><div class="chips" data-zone="f"></div></fieldset>
-<fieldset><legend>Laterais traseiras e vigia</legend><div class="chips" data-zone="r"></div></fieldset>
-<div class="glass"><label for="glass"><b>Vidro de fábrica:</b> <output id="glass-out" for="glass" class="num">85%</output> de transparência</label>
-<input type="range" id="glass" min="70" max="92" step="1" value="85" aria-describedby="glass-note">
-<p class="note" id="glass-note">Estimativa. Na loja medimos o seu vidro antes de indicar a película. O para-brisa fica sem película escura no simulador.</p></div>
+  <aside class="laudo" aria-labelledby="laudo-t">
+   <header><h2 id="laudo-t">Laudo de transparência</h2><span>simulação</span></header>
+   <div class="field">
+    <label for="glass">Vidro de fábrica <output id="glass-out" for="glass" class="num">85%</output></label>
+    <input type="range" id="glass" min="70" max="92" step="1" value="85" aria-describedby="glass-note">
+    <small id="glass-note">Estimativa. Na loja, medimos o seu vidro antes de aplicar.</small>
+   </div>
+   <ul class="zones" aria-live="polite">
+    <li data-k="w"><span class="zn">Para-brisa</span><span class="zc"></span><span class="zp num"></span><span class="stamp"></span></li>
+    <li data-k="f"><span class="zn">Laterais dianteiras</span><span class="zc"></span><span class="zp num"></span><span class="stamp"></span></li>
+    <li data-k="r"><span class="zn">Traseiras e vigia</span><span class="zc"></span><span class="zp num"></span><span class="stamp"></span></li>
+   </ul>
+   <div class="sum">
+    <p id="sum-t"></p>
+    <a class="btn" data-wa data-combo href="#" id="cta-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.2Z"/></svg>Pedir orçamento dessa combinação</a>
+    <small>Abre o WhatsApp com as películas escolhidas.</small>
+   </div>
+  </aside>
+ </div>
 </div>
-</div></div></section>
+</section>
+
+<section class="conta" id="conta" aria-labelledby="conta-t">
+<div class="wrap">
+ <h2 id="conta-t">A conta que o medidor da blitz faz</h2>
+ <p class="lead">O fiscal não mede a película. Ele mede quanta luz atravessa o vidro inteiro. Por isso a mesma película passa num carro e reprova em outro.</p>
+ <div class="eq">
+  <span class="t num" data-eq="g"></span><span class="op" aria-hidden="true">×</span><span class="t num" data-eq="p"></span><span class="op" aria-hidden="true">=</span><span class="t res num" data-eq="r"></span>
+  <small>vidro de fábrica</small><span></span><small>película</small><span></span><small>o que o medidor lê</small>
+ </div>
+ <p class="eq-note">Laterais dianteiras, com a combinação escolhida no simulador.</p>
+
+ <div class="mins" role="list" aria-label="Transparência mínima por vidro">
+  <div class="plate" role="listitem"><div>Para-brisa</div><b>70%</b><span>transparência mínima</span></div>
+  <div class="plate" role="listitem"><div>Laterais dianteiras</div><b>70%</b><span>transparência mínima</span></div>
+  <div class="plate" role="listitem"><div>Laterais traseiras</div><b>28%</b><span>transparência mínima</span></div>
+  <div class="plate" role="listitem"><div>Vigia (traseiro)</div><b>28%</b><span>transparência mínima</span></div>
+ </div>
+
+ <div class="rules">
+  <div><h3>Espelhada, nunca</h3><p>Película refletiva é proibida em qualquer vidro, seja qual for o percentual.</p></div>
+  <div><h3>Dois retrovisores</h3><p>Com película atrás, os dois retrovisores externos são obrigatórios. Se o carro só tem o esquerdo, a vigia exige 70%.</p></div>
+  <div><h3>Fora do padrão</h3><p>É infração grave: multa, 5 pontos na CNH e o carro retido até regularizar.</p></div>
+ </div>
+ <p class="eq-note" style="margin-top:40px">Referência: Resoluções CONTRAN 960/2022 e 989/2022, que atualizaram a 254/2007, e CTB art. 230, XVI. Confira os limites vigentes no site da Senatran.</p>
+</div>
+</section>
+
+<section class="ben" aria-labelledby="ben-t">
+<div class="wrap">
+ <h2 id="ben-t">O que muda dentro do carro</h2>
+ <ul>
+  <li><h3>Menos calor</h3><p>A película barra boa parte do calor do sol. A cabine esquenta menos parada e o ar-condicionado trabalha menos.</p></li>
+  <li><h3>Proteção UV</h3><p>Reduz os raios UV que desbotam painel, bancos e couro. Sua pele também agradece nos trajetos longos.</p></li>
+  <li><h3>Menos ofuscamento</h3><p>Corta o brilho do sol baixo e dos faróis, e a vista cansa menos no fim do dia.</p></li>
+  <li><h3>Privacidade</h3><p>Fica mais difícil ver o que está dentro do carro: bolsa, notebook, celular no banco.</p></li>
+  <li><h3>Segurança</h3><p>Se o vidro quebrar, a película segura os estilhaços juntos e dificulta a invasão.</p></li>
+  <li><h3>Visual</h3><p>Acabamento uniforme em todos os vidros, sem bolha e sem borda aparente.</p></li>
+ </ul>
+</div>
+</section>
+
+<section class="proc" id="como" aria-labelledby="como-t">
+<div class="wrap">
+ <h2 id="como-t">Do WhatsApp<br>à rua, dentro da lei</h2>
+ <ol>
+  <li><h3>Mande o carro</h3><p>Foto, modelo e ano pelo WhatsApp, e o tom que você quer.</p></li>
+  <li><h3>A gente mede</h3><p>Medimos a transparência de cada vidro de fábrica antes de indicar a película.</p></li>
+  <li><h3>Aplicação</h3><p>Corte sob medida e aplicação em ambiente fechado, sem poeira.</p></li>
+  <li><h3>Medição final</h3><p>Medimos de novo com a película e você vê o número de cada vidro.</p></li>
+ </ol>
+</div>
+</section>
+
+<section class="faq" id="duvidas" aria-labelledby="faq-t">
+<div class="wrap">
+ <h2 id="faq-t">Dúvidas de quem vai escurecer</h2>
+ <div>
+  <details open><summary>Qual a película mais escura que eu posso usar?</summary><p>Depende do seu vidro. Atrás, o conjunto precisa passar de 28%: com um vidro de 85%, uma película de 35% fica em torno de 30% e passa. Na frente, o mínimo é 70% no total, o que na prática só deixa películas muito claras.</p></details>
+  <details><summary>Nano cerâmica 70% passa na frente?</summary><p>Quase nunca. 70% de película sobre um vidro de 85% dá cerca de 60%, abaixo do mínimo. Para a frente, a opção é uma película incolor de alto desempenho, que barra calor sem escurecer.</p></details>
+  <details><summary>Fumê 5% (limo) é permitido?</summary><p>Não em vidro nenhum. Mesmo atrás, o conjunto fica perto de 4%, muito abaixo dos 28%.</p></details>
+  <details><summary>Película clara esquenta mais que escura?</summary><p>Não necessariamente. Boa parte do calor vem do infravermelho, que a nano cerâmica barra mesmo sendo clara. Escurecer reduz o ofuscamento; barrar calor é outra propriedade.</p></details>
+  <details><summary>E se eu já tenho película fora da lei?</summary><p>Removemos a antiga, limpamos a cola e aplicamos uma dentro do padrão. Mande uma foto que a gente avalia.</p></details>
+ </div>
+</div>
+</section>
+
+<section class="close" aria-labelledby="close-t">
+<div class="wrap">
+ <h2 id="close-t">Seu carro com placa e película em dia</h2>
+ <p>Mande uma foto do carro e receba a indicação de película para cada vidro.</p>
+ <a class="bigplate" data-wa data-combo href="#" aria-label="Pedir orçamento no WhatsApp"><svg viewBox="0 0 400 130" aria-hidden="true"><use href="#plate"/></svg></a>
+ <a class="btn" data-wa data-combo href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Chamar no WhatsApp</a>
+</div>
+</section>
 </main>
 
-<footer class="on-dark" id="contato"><div class="wrap">
-<h2>Pronto para<br>o seu orçamento?</h2>
-<p style="margin-top:16px">Mande uma foto do seu carro e receba a indicação da película ideal.</p>
-<!-- PENDENTE: trocar 5500000000000 pelo WhatsApp real da MVINSUFILMS -->
-<a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20insulfilm." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-<small>© MVINSUFILMS. Insulfilm automotivo.</small></div></footer>
+<footer><div class="wrap"><b>MVINSUFILMS</b><span>Página de demonstração: número de WhatsApp, placa e dados da loja são exemplos.</span></div></footer>
+
+<div class="dock" id="dock"><a class="btn" data-wa data-combo href="#">Pedir orçamento dessa combinação</a></div>
 
 <script>
+(()=>{
+// PENDENTE: trocar pelo WhatsApp real da loja
+const WA='5500000000000';
 const films=[
- {n:'Sem película',s:'Original',t:100},
- {n:'Cerâmica',s:'Nano cerâmica, quase transparente',t:70},
- {n:'Fumê 50',s:'Tom suave',t:50},
- {n:'Fumê 35',s:'Equilíbrio',t:35},
- {n:'Fumê 20',s:'Escuro',t:20},
- {n:'Fumê 5',s:'Limo, preto total',t:5}];
+ {n:'Sem película',s:'sem película',t:100},
+ {n:'Incolor',s:'nano cerâmica incolor 90%',t:90},
+ {n:'Cerâmica',s:'nano cerâmica 70%',t:70},
+ {n:'Fumê',s:'fumê 50%',t:50},
+ {n:'Fumê',s:'fumê 35%',t:35},
+ {n:'Fumê',s:'fumê 20%',t:20},
+ {n:'Limo',s:'fumê 5% (limo)',t:5}];
 const MIN={w:70,f:70,r:28};
-const state={f:0,r:3,glass:85};
-const view=document.getElementById('view'),glass=document.getElementById('glass'),gOut=document.getElementById('glass-out');
-const q=s=>document.querySelector(s);
-// a foto é embutida uma vez só (no hero) e reaproveitada aqui
-q('#sim-img').src=q('.car').src;
+const S={f:1,r:4,glass:85};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.querySelectorAll('.chips').forEach(box=>{
+// amostras do mostruário
+$$('.sw').forEach(box=>{
  const z=box.dataset.zone;
  films.forEach((f,i)=>{
   const l=document.createElement('label');
-  l.innerHTML=`<input type="radio" name="film-${z}" value="${i}"${i===state[z]?' checked':''}><span><b>${f.t===100?'—':f.t+'%'}</b><em>${f.n}</em></span>`;
-  l.title=f.s;
-  l.querySelector('input').addEventListener('change',()=>{state[z]=i;render()});
+  l.innerHTML=`<input type="radio" name="film-${z}" value="${i}"${i===S[z]?' checked':''} aria-label="${f.s}"><span class="chip" aria-hidden="true"><span class="swatch" style="--o:${((1-f.t/100)*.96).toFixed(2)}">MV</span><b>${f.t===100?'—':f.t+'%'}</b><em>${f.n}</em></span>`;
+  l.querySelector('input').addEventListener('change',()=>{S[z]=i;render();pulse(z)});
   box.appendChild(l);
  });
 });
-glass.addEventListener('input',()=>{state.glass=+glass.value;render()});
+const glass=$('#glass');
+glass.addEventListener('input',()=>{S.glass=+glass.value;render()});
 
+function pulse(z){if(reduce)return;const e=$(`.edge[data-e="${z}"]`);e.classList.remove('pulse');void e.getBoundingClientRect();e.classList.add('pulse')}
+function setDigits(el,txt){
+ if(el.textContent===txt)return;
+ const sp=document.createElement('span');sp.textContent=txt;
+ if(!reduce&&el.textContent)sp.className='in';
+ el.replaceChildren(sp);
+}
+const prev={};
 function render(){
- const g=state.glass/100;
- // transparência final = vidro de fábrica x película (é o que o medidor da blitz lê)
- const total={w:Math.round(g*100),f:Math.round(g*films[state.f].t),r:Math.round(g*films[state.r].t)};
- gOut.textContent=state.glass+'%';
+ const g=S.glass/100;
+ const T={w:S.glass,f:Math.round(g*films[S.f].t),r:Math.round(g*films[S.r].t)};
+ $('#glass-out').textContent=S.glass+'%';
  for(const k of ['w','f','r']){
-  q(`[data-k="${k}"]`).textContent=total[k]+'%';
-  const ok=total[k]>=MIN[k],s=q(`[data-s="${k}"]`);
-  s.textContent=ok?'Permitido':'Fora da lei';
-  s.className='st '+(ok?'ok':'no');
+  const li=$(`.zones li[data-k="${k}"]`),ok=T[k]>=MIN[k];
+  setDigits($('.zp',li),T[k]+'%');
+  $('.zc',li).textContent=k==='w'?`vidro original, mín. ${MIN.w}%`:`${S.glass}% × ${films[S[k]].t}%, mín. ${MIN[k]}%`;
+  const st=$('.stamp',li);
+  st.textContent=ok?'Aprovado':'Reprovado';
+  if(prev[k]!==ok){
+   st.className='stamp '+(ok?'ok':'no');
+   if(!reduce){void st.offsetWidth;st.classList.add('hit')}
+   if(prev[k]!==undefined){li.classList.add('changed');requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.remove('changed')))}
+  }
+  prev[k]=ok;
  }
- // escurecimento visual proporcional à película (o vidro de fábrica já aparece na foto)
- view.style.setProperty('--af',((1-films[state.f].t/100)*.92).toFixed(2));
- view.style.setProperty('--ar',((1-films[state.r].t/100)*.92).toFixed(2));
+ // película sobre os vidros laterais (a foto já mostra o vidro de fábrica)
+ $$('.film').forEach(p=>p.setAttribute('opacity',((1-films[S[p.dataset.z]].t/100)*.93).toFixed(2)));
+ const badF=T.f<MIN.f,badR=T.r<MIN.r,sum=$('#sum-t');
+ sum.className=badF||badR?'bad':'';
+ sum.textContent=!badF&&!badR?'Passa na blitz: essa combinação fica dentro do padrão.'
+  :badF&&badR?'Não passa: frente e traseira abaixo do mínimo.'
+  :badF?'Não passa: a frente ficou abaixo de 70%. Tente a incolor.'
+  :'Não passa: a traseira ficou abaixo de 28%. Clareie um tom.';
+ setDigits($('[data-eq=g]'),S.glass+'%');setDigits($('[data-eq=p]'),films[S.f].t+'%');setDigits($('[data-eq=r]'),T.f+'%');
+ const msg=`Olá! Quero um orçamento de insulfilm.\nSimulei no site: dianteiros com ${films[S.f].s} (${T.f}% no total) e traseiros com ${films[S.r].s} (${T.r}% no total).\nMeu carro é: `;
+ $$('[data-wa]').forEach(a=>{
+  a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.hasAttribute('data-combo')?msg:'Olá! Quero um orçamento de insulfilm.')}`;
+  a.target='_blank';a.rel='noopener';
+ });
 }
-render();
 
-// pausa a animação do hero fora da tela
-const hero=q('.hero');
+// abertura: o laudo começa com o vidro puro e a película é aplicada em seguida
+const want={f:S.f,r:S.r};
+S.f=0;S.r=0;render();
+const go=()=>{S.f=want.f;S.r=want.r;render();pulse('f');setTimeout(()=>pulse('r'),180)};
+reduce?go():setTimeout(go,650);
+
+// barra fixa no celular: aparece depois do botão do laudo e some no fecho
+const dock=$('#dock');
 if('IntersectionObserver' in window){
- new IntersectionObserver(([e])=>hero.classList.toggle('paused',!e.isIntersecting)).observe(hero);
+ let past=false,atClose=false;
+ const upd=()=>dock.classList.toggle('on',past&&!atClose);
+ new IntersectionObserver(([e])=>{past=!e.isIntersecting&&e.boundingClientRect.top<0;upd()}).observe($('#cta-main'));
+ new IntersectionObserver(([e])=>{atClose=e.isIntersecting;upd()}).observe($('.close'));
 }
+})();
 </script></body></html>
